@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advisor AI - Live Consultation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Hanken+Grotesk:wght@300;400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Libre+Caslon+Text:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "secondary": "#e9c176",
+                "on-primary-container": "#7ebdac",
+                "on-error-container": "#ffdad6",
+                "surface-variant": "#323534",
+                "on-tertiary-container": "#e89f8c",
+                "surface-container-high": "#272b29",
+                "on-surface": "#e1e3e0",
+                "inverse-primary": "#29695b",
+                "on-background": "#e1e3e0",
+                "primary": "#94d3c1",
+                "primary-fixed": "#afefdd",
+                "background": "#111413",
+                "primary-container": "#004d40",
+                "on-secondary": "#412d00",
+                "surface-container-highest": "#323534",
+                "error-container": "#93000a",
+                "surface-container": "#1d201f",
+                "on-secondary-fixed": "#261900",
+                "on-primary-fixed-variant": "#065043",
+                "surface-container-lowest": "#0c0f0e",
+                "on-tertiary-fixed-variant": "#6d382a",
+                "on-tertiary-fixed": "#370e04",
+                "secondary-container": "#604403",
+                "outline-variant": "#3f4945",
+                "inverse-surface": "#e1e3e0",
+                "surface-tint": "#94d3c1",
+                "tertiary": "#ffb5a1",
+                "tertiary-fixed": "#ffdbd1",
+                "on-tertiary": "#512216",
+                "on-error": "#690005",
+                "inverse-on-surface": "#2e3130",
+                "primary-fixed-dim": "#94d3c1",
+                "surface-dim": "#111413",
+                "on-primary-fixed": "#00201a",
+                "surface-bright": "#373a38",
+                "on-surface-variant": "#bfc9c4",
+                "on-primary": "#00382e",
+                "tertiary-container": "#693527",
+                "error": "#ffb4ab",
+                "secondary-fixed": "#ffdea5",
+                "tertiary-fixed-dim": "#ffb5a1",
+                "on-secondary-container": "#dab36a",
+                "secondary-fixed-dim": "#e9c176",
+                "surface-container-low": "#191c1b",
+                "surface": "#111413",
+                "on-secondary-fixed-variant": "#5d4201",
+                "outline": "#89938f"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "margin-desktop": "64px",
+                "container-max": "1120px",
+                "gutter": "32px",
+                "transcript-gap": "40px",
+                "unit": "8px",
+                "margin-mobile": "24px"
+            },
+            "fontFamily": {
+                "label-caps": ["Hanken Grotesk"],
+                "display-lg": ["Libre Caslon Text"],
+                "body-lg": ["Hanken Grotesk"],
+                "transcript-line": ["Hanken Grotesk"],
+                "body-md": ["Hanken Grotesk"],
+                "headline-md": ["Libre Caslon Text"],
+                "display-lg-mobile": ["Libre Caslon Text"]
+            },
+            "fontSize": {
+                "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                "transcript-line": ["20px", {"lineHeight": "1.5", "letterSpacing": "0.02em", "fontWeight": "300"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .orb-listening {
+            animation: orb-pulse 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px rgba(148, 211, 193, 0.4));
+        }
+
+        @keyframes orb-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.85; filter: drop-shadow(0 0 30px rgba(148, 211, 193, 0.3)); }
+            50% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 60px rgba(148, 211, 193, 0.6)); }
+        }
+
+        .transcript-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .backdrop-glass {
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .line-transition {
+            transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen flex flex-col selection:bg-primary/30">
+<!-- Background Shader -->
+<div class="fixed inset-0 z-0 opacity-40">
+
+</div>
+<!-- Top Navigation (Shell Implementation) -->
+<header class="fixed top-0 left-0 w-full z-50 px-margin-desktop py-8 max-w-container-max mx-auto flex justify-between items-center bg-transparent">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-headline-md tracking-tight text-on-surface">Advisor</span>
+<div class="h-[1px] w-8 bg-outline-variant"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Session Live</span>
+</div>
+<div class="flex items-center gap-6">
+<button class="hover:opacity-80 transition-opacity duration-300 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+<button class="hover:opacity-80 transition-opacity duration-300 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="relative z-10 flex-1 flex flex-col items-center justify-center pt-24 pb-32">
+<!-- The Morphing Status Orb (Centerpiece) -->
+<div class="relative mb-16 group">
+<div class="orb-listening w-32 h-32 md:w-48 md:h-48 rounded-full bg-primary-container flex items-center justify-center relative overflow-hidden backdrop-glass">
+<!-- Inner generative waves (simplified visual representation) -->
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent"></div>
+<div class="w-full h-full absolute inset-0 mix-blend-overlay opacity-50">
+<svg class="w-full h-full animate-pulse" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M44.7,-76.4C58.3,-69.2,70.1,-58.5,78.5,-45.5C86.9,-32.5,91.9,-17.2,90.4,-2.6C88.9,12,80.9,25.9,71.2,38.1C61.5,50.3,50,60.8,37.1,68.9C24.2,77,9.9,82.7,-3.9,89.5C-17.7,96.3,-30.9,104.2,-43.3,101.4C-55.7,98.6,-67.3,85.1,-75.6,71.5C-83.9,57.9,-88.9,44.2,-91.3,30.3C-93.7,16.4,-93.5,2.3,-90.6,-11C-87.7,-24.3,-82.1,-36.8,-73.4,-47.5C-64.7,-58.2,-52.9,-67.1,-40.4,-74.8C-27.9,-82.5,-14,-89,0.5,-89.8C15,-90.6,29.9,-85.7,44.7,-76.4Z" fill="#94D3C1" transform="translate(100 100)"></path>
+</svg>
+</div>
+</div>
+<!-- Orb Status Label -->
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-[0.2em] animate-pulse">Listening...</span>
+</div>
+</div>
+<!-- Transcript Area -->
+<div class="transcript-container w-full max-w-3xl px-margin-mobile md:px-0 flex flex-col gap-transcript-gap overflow-y-auto">
+<!-- Agent Turn 1 -->
+<div class="flex flex-col gap-2 items-start opacity-60 hover:opacity-100 transition-opacity">
+<span class="font-label-caps text-label-caps text-on-surface-variant/50 uppercase">Advisor</span>
+<p class="font-transcript-line text-transcript-line text-on-surface leading-relaxed max-w-2xl">
+                    Hello, I'm your pre-booking assistant. I can help you schedule a time with a financial advisor. What topic would you like to discuss?
+                </p>
+</div>
+<!-- User Turn 1 -->
+<div class="flex flex-col gap-2 items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant/50 uppercase">You</span>
+<p class="font-transcript-line text-transcript-line text-on-surface/70 text-right leading-relaxed max-w-xl">
+                    I'd like to talk about retirement planning and tax efficiency.
+                </p>
+</div>
+<!-- Agent Turn 2 (Recent) -->
+<div class="flex flex-col gap-2 items-start line-transition">
+<span class="font-label-caps text-label-caps text-primary uppercase">Advisor</span>
+<p class="font-transcript-line text-transcript-line text-on-surface leading-relaxed max-w-2xl">
+                    Understood. Retirement and taxes are important areas. What's your general time preference for a consultation?
+                </p>
+</div>
+<!-- Real-time Input Visualizer (Implicit) -->
+<div class="flex justify-center pt-8">
+<div class="flex gap-1 items-center h-4">
+<div class="w-1 bg-primary/40 h-2 rounded-full animate-[bounce_1.2s_infinite]"></div>
+<div class="w-1 bg-primary/60 h-4 rounded-full animate-[bounce_1s_infinite]"></div>
+<div class="w-1 bg-primary h-3 rounded-full animate-[bounce_0.8s_infinite]"></div>
+<div class="w-1 bg-primary/60 h-4 rounded-full animate-[bounce_1.1s_infinite]"></div>
+<div class="w-1 bg-primary/40 h-2 rounded-full animate-[bounce_1.3s_infinite]"></div>
+</div>
+</div>
+</div>
+<!-- Floating End Session Button -->
+<div class="mt-auto mb-12">
+<button class="group relative flex items-center gap-3 px-8 py-4 border border-on-surface/10 bg-surface-container-low/40 backdrop-blur-xl hover:bg-on-surface hover:text-background transition-all duration-500 rounded-full group">
+<span class="font-label-caps text-label-caps uppercase tracking-widest">End conversation</span>
+<span class="material-symbols-outlined text-[18px] group-hover:rotate-90 transition-transform duration-500" data-icon="close">close</span>
+<!-- Subtle Glow on Hover -->
+<div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-20 bg-primary blur-xl transition-opacity"></div>
+</button>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="fixed bottom-0 left-0 w-full z-50 flex flex-col md:flex-row justify-between items-center px-margin-desktop py-4 bg-surface-container-low/40 backdrop-blur-md">
+<div class="flex gap-4 items-center">
+<span class="font-label-caps text-label-caps text-on-surface">Advisor AI</span>
+<span class="w-[3px] h-[3px] rounded-full bg-on-surface-variant"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Pre-Booking Voice Assistant</span>
+</div>
+<div class="flex gap-8 items-center mt-2 md:mt-0">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<span class="font-label-caps text-label-caps text-on-surface-variant/40">Timezone: UTC-0</span>
+</div>
+<!-- Audio Level Monitor -->
+<div class="hidden md:flex items-center gap-3 ml-8">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="mic" style="font-variation-settings: 'FILL' 1;">mic</span>
+<div class="w-24 h-[2px] bg-outline-variant relative overflow-hidden">
+<div class="absolute top-0 left-0 h-full bg-primary w-2/3 animate-pulse"></div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for the orb and transcript
+        document.addEventListener('DOMContentLoaded', () => {
+            const transcriptLines = document.querySelectorAll('.transcript-container > div');
+            
+            // Subtle entrance animation for lines
+            transcriptLines.forEach((line, index) => {
+                line.style.opacity = '0';
+                line.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    line.style.transition = 'all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                    line.style.opacity = line.classList.contains('opacity-60') ? '0.6' : '1';
+                    line.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+
+            // Perspective tilt on orb (atmospheric effect)
+            const orb = document.querySelector('.orb-listening');
+            window.addEventListener('mousemove', (e) => {
+                const x = (window.innerWidth / 2 - e.clientX) / 50;
+                const y = (window.innerHeight / 2 - e.clientY) / 50;
+                orb.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+            });
+        });
+    </script>
+</body></html>

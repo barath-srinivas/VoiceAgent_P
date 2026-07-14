@@ -1,0 +1,21 @@
+{
+  "name": "@voice-agent/mcp-server-notes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.4",
+    "@voice-agent/config": "workspace:*",
+    "@voice-agent/google-auth": "workspace:*",
+    "@voice-agent/mcp": "workspace:*",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "typescript": "^5.8.3"
+  }
+}

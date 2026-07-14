@@ -1,0 +1,28 @@
+{
+  "name": "@voice-agent/agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-prompts.mjs"
+  },
+  "dependencies": {
+    "@voice-agent/config": "workspace:*",
+    "@voice-agent/domain": "workspace:*",
+    "@voice-agent/shared": "workspace:*",
+    "openai": "^5.8.2",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@voice-agent/mcp": "workspace:*",
+    "typescript": "^5.8.3"
+  }
+}

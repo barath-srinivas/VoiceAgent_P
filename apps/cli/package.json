@@ -1,0 +1,23 @@
+{
+  "name": "@voice-agent/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Text REPL for local development",
+  "bin": {
+    "voice-agent-cli": "./dist/repl.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/repl.js",
+    "dev": "pnpm build && node dist/repl.js"
+  },
+  "dependencies": {
+    "@voice-agent/agent": "workspace:*",
+    "@voice-agent/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "typescript": "^5.8.3"
+  }
+}

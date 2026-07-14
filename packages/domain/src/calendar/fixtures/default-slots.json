@@ -1,0 +1,84 @@
+{
+  "slots": [
+    {
+      "id": "slot-001",
+      "start": "2026-07-01T04:30:00.000Z",
+      "end": "2026-07-01T05:00:00.000Z",
+      "available": true
+    },
+    {
+      "id": "slot-002",
+      "start": "2026-07-02T04:30:00.000Z",
+      "end": "2026-07-02T05:00:00.000Z",
+      "available": true
+    },
+    {
+      "id": "slot-003",
+      "start": "2026-07-03T04:30:00.000Z",
+      "end": "2026-07-03T05:00:00.000Z",
+      "available": true
+    },
+    {
+      "id": "slot-004",
+      "start": "2026-07-03T07:30:00.000Z",
+      "end": "2026-07-03T08:00:00.000Z",
+      "available": true
+    },
+    {
+      "id": "slot-005",
+      "start": "2026-07-04T04:30:00.000Z",
+      "end": "2026-07-04T05:00:00.000Z",
+      "available": true
+    },
+    {
+      "id": "slot-006",
+      "start": "2026-07-04T07:30:00.000Z",
+      "end": "2026-07-04T08:00:00.000Z",
+      "available": true
+    },
+    {
+      "id": "slot-007",
+      "start": "2026-07-06T04:30:00.000Z",
+      "end": "2026-07-06T05:00:00.000Z",
+      "available": true
+    },
+    {
+      "id": "slot-008",
+      "start": "2026-07-06T12:30:00.000Z",
+      "end": "2026-07-06T13:00:00.000Z",
+      "available": true
+    }
+  ],
+  "availabilityWindows": [
+    {
+      "dayOfWeek": "Monday",
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "label": "Mondays, 9:00 AM to 6:00 PM IST"
+    },
+    {
+      "dayOfWeek": "Tuesday",
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "label": "Tuesdays, 9:00 AM to 6:00 PM IST"
+    },
+    {
+      "dayOfWeek": "Wednesday",
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "label": "Wednesdays, 9:00 AM to 6:00 PM IST"
+    },
+    {
+      "dayOfWeek": "Thursday",
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "label": "Thursdays, 9:00 AM to 6:00 PM IST"
+    },
+    {
+      "dayOfWeek": "Friday",
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "label": "Fridays, 9:00 AM to 6:00 PM IST"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@voice-agent/demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-public.mjs",
+    "start": "node dist/server.js",
+    "dev": "pnpm build && node dist/server.js"
+  },
+  "dependencies": {
+    "@voice-agent/agent": "workspace:*",
+    "@voice-agent/client": "workspace:*",
+    "@voice-agent/config": "workspace:*",
+    "@voice-agent/observability": "workspace:*",
+    "@voice-agent/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "typescript": "^5.8.3"
+  }
+}

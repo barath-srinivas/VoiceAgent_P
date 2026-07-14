@@ -1,0 +1,36 @@
+{
+  "name": "voice-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "vitest run e2e",
+    "test:openai": "node scripts/test-openai.mjs",
+    "google:auth": "node scripts/google-auth.mjs",
+    "test:google": "node scripts/test-google.mjs",
+    "cli": "pnpm --filter @voice-agent/cli dev",
+    "demo": "pnpm --filter @voice-agent/demo dev"
+  },
+  "dependencies": {
+    "@voice-agent/agent": "workspace:*",
+    "@voice-agent/client": "workspace:*",
+    "@voice-agent/config": "workspace:*",
+    "@voice-agent/domain": "workspace:*",
+    "@voice-agent/google-auth": "workspace:*",
+    "@voice-agent/mcp": "workspace:*",
+    "@voice-agent/observability": "workspace:*",
+    "@voice-agent/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.34.4"
+}
